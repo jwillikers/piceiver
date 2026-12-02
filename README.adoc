@@ -494,7 +494,8 @@ All audio-related services run under this user's account because they need to in
 The PipeWire configuration creates a virtual sink that forwards audio to both the DigiAmp+ HAT and the USB audio interface.
 The DigiAmp+ HAT drives the bookshelf speakers, and the USB audio interface drives the subwoofer.
 A loopback device is created which connects the digital optical input on the Sound Blaster card to this sink.
-To reduce latency, I've lowered the quantum as low as possible until just before audio begins to stutter.
+To keep latency low, the quantum is set to 256 samples, which is about 5.3 ms at 48 kHz.
+A smaller quantum of 64 caused constant underruns, and the USB audio interface for the subwoofer resynchronized every couple of minutes, which turned on the subwoofer even when nothing was playing.
 The WirePlumber configuration sets the correct device profile for the Sound Blaster card in addition to several other important tweaks like optimizations for the USB output and preventing the digital optical input from being suspended.
 The default sink, default source, plus initial volume levels are configured for WirePlumber by a systemd service which runs a few seconds after the WirePlumber service starts.
 The audio applications interact directly with PipeWire.

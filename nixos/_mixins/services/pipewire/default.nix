@@ -6,9 +6,13 @@
   ...
 }:
 let
+  # The number of samples processed in each cycle of the audio graph.
+  # Smaller values have lower latency, but leave less time to process each cycle.
   raspberryPiQuantums = {
     "4" = 128; # 2.66ms latency
-    "5" = 64; # 1.33ms latency
+    # A quantum of 64 caused constant underruns, and the USB audio interface for the subwoofer resynchronized every few minutes.
+    # The glitches turned on the subwoofer when nothing was playing.
+    "5" = 256; # 5.33ms latency
   };
   quantum = {
     min = raspberryPiQuantums.${raspberryPiModel};
