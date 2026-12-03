@@ -31,12 +31,14 @@
   services = {
     avahi = {
       enable = true;
-      ipv6 = true;
       nssmdns4 = true;
-      publish = {
-        addresses = true;
-        enable = true;
-        userServices = true;
+      settings = {
+        publish = {
+          disable-publishing = false;
+          disable-user-service-publishing = false;
+          publish-addresses = true;
+        };
+        server.use-ipv6 = true;
       };
     };
     # Use resolved for DNS resolution; tailscale MagicDNS requires it

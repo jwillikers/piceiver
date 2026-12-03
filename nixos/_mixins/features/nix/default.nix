@@ -25,7 +25,10 @@ in
     settings = {
       accept-flake-config = true;
       auto-optimise-store = true;
-      experimental-features = "flakes nix-command";
+      experimental-features = [
+        "flakes"
+        "nix-command"
+      ];
       # Disable global registry
       flake-registry = "";
       # Workaround for https://github.com/NixOS/nix/issues/9574
