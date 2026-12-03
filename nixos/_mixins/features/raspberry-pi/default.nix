@@ -45,6 +45,9 @@ in
     })
   ];
 
+  # Don't copy extended attributes, like SELinux labels, from the build host into the root filesystem.
+  sdImage.rootFilesystemCreator = ./make-ext4-fs.nix;
+
   hardware.raspberry-pi.config = {
     all = {
       base-dt-params = {

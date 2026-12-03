@@ -47,10 +47,9 @@
       buildInputs = prev.lib.lists.remove final.libx11 prevAttrs.buildInputs;
       mesonFlags = prevAttrs.mesonFlags ++ [ "-Dx11=disabled" ];
       patches = prevAttrs.patches or [ ] ++ [
-        (prev.fetchpatch2 {
-          url = "https://gitlab.gnome.org/jwillikers/rygel/-/commit/8c7052ac7d61f190adeb1ef4251e6c7c77993872.patch";
-          hash = "sha256-dfsZ0FKYBW8KzpPk/5WfX454BOscCXVkkPBuftVCRoQ=";
-        })
+        # Add an option to disable X11 support.
+        # Rebased for Rygel 46.1 from https://gitlab.gnome.org/jwillikers/rygel/-/commit/8c7052ac7d61f190adeb1ef4251e6c7c77993872.
+        ./rygel-x11-option.patch
       ];
     });
     # todo Make it possible to disable graphviz support in libcamera.

@@ -1,0 +1,42 @@
+--- a/meson_options.txt
++++ b/meson_options.txt
+@@ -11,3 +11,4 @@
+ option('gtk', type : 'feature', value : 'enabled')
+ option('introspection', type: 'feature', value : 'auto')
+ option('fatal_warnings', type: 'boolean', value : false)
++option('x11', type: 'feature', value : 'enabled', description : 'Support X11 initialization for VA-API')
+--- a/src/rygel/application.vala
++++ b/src/rygel/application.vala
+@@ -316,9 +316,11 @@
+     public static int main(string[] args) {
+         Environment.set_application_name (_(BuildConfig.PACKAGE_NAME));
+ 
++#if RYGEL_INIT_X11
+         // Required to prevent VA-API decoders from crashing when running inside a
+         // X11 session. Does nothing if not on X11.
+         X.init_threads ();
++#endif
+ 
+         Intl.setlocale (LocaleCategory.ALL, "");
+         Intl.bindtextdomain (BuildConfig.GETTEXT_PACKAGE,
+--- a/src/rygel/meson.build
++++ b/src/rygel/meson.build
+@@ -3,9 +3,17 @@
+         'application.vala',
+         'rygel-dbus-service.vala'
+         ]
++
++x11_dep = dependency('x11', required : get_option('x11'))
++vala_args = []
++if get_option('x11').enabled()
++  vala_args += '-DRYGEL_INIT_X11'
++endif
++
+ executable('rygel',
+            rygel_sources,
+            c_args : ['-DG_LOG_DOMAIN="Rygel"'],
+-           dependencies : rygel_deps + [build_config, rygel_core, rygel_server, dependency('x11')],
++           vala_args : vala_args,
++           dependencies : rygel_deps + [build_config, rygel_core, rygel_server, x11_dep],
+            install: true
+            )
