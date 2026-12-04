@@ -16,7 +16,10 @@ in
 {
   nix = {
     # Use Lix from nixpkgs.
-    package = pkgs.lixPackageSets.stable.lix;
+    # Lix fails to cross-compile in NixOS 26.11 because Meson can't find the Rust compilers it needs.
+    # Take it from a plain package set for the Raspberry Pi instead, which the NixOS binary cache provides.
+    package =
+      (import inputs.nixpkgs { inherit (pkgs.stdenv.hostPlatform) system; }).lixPackageSets.stable.lix;
     gc = {
       automatic = true;
       dates = "Mon *-*-* 03:03:00";
@@ -25,7 +28,10 @@ in
     settings = {
       accept-flake-config = true;
       auto-optimise-store = true;
-      experimental-features = "flakes nix-command";
+      experimental-features = [
+        "flakes"
+        "nix-command"
+      ];
       # Disable global registry
       flake-registry = "";
       # Workaround for https://github.com/NixOS/nix/issues/9574
