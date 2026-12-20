@@ -18,6 +18,9 @@ jobs:
       - uses: DeterminateSystems/update-flake-lock@v29
         id: update
         with:
+          # Update every input except for nix-secrets, which is on a private server that GitHub's runners can't reach.
+          inputs: >-
+            deploy-rs flake-utils home-manager nix-index-database nix-update-scripts nixos-raspberrypi nixpkgs nixpkgs-unstable pre-commit-hooks sops-nix treefmt-nix
           pr-assignees: ${{ github.repository_owner }}
           pr-labels: |
             automated

@@ -13,6 +13,14 @@ _: {
         type = "-";
         value = "99";
       }
+      # PipeWire falls back to RTKit when it can't set its nice level to -11.
+      # Its audio threads don't end up with realtime priority then.
+      {
+        domain = "@audio";
+        item = "nice";
+        type = "-";
+        value = "-11";
+      }
       {
         domain = "@audio";
         item = "nofile";
