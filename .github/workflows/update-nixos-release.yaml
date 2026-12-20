@@ -19,7 +19,9 @@ jobs:
         run: |
           nix run .#update-nixos-release
           if [[ -n $(git status --porcelain=2) ]]; then
-            nix flake update
+            # Only update the inputs which follow the NixOS release.
+            # GitHub's runners can't reach the private server which hosts nix-secrets.
+            nix flake update nixpkgs home-manager
           fi
       - name: Create Pull Request
         id: cpr
